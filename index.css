@@ -1,0 +1,1513 @@
+/* ==========================================================================
+   CYBERTRUCK DESIGN SYSTEM & STYLESHEET (FLEXBOX & GRID RE-ALIGNMENT)
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS */
+:root {
+  /* Colors */
+  --bg-primary: #0A0A0A;      /* Void Black */
+  --bg-secondary: #141414;    /* Gunmetal Dark */
+  --accent: #E82127;          /* Tesla Red */
+  --text-primary: #FFFFFF;    /* Pure White */
+  --text-secondary: #8E8E8E;  /* Stainless Steel Gray */
+  --surface: #1C1C1C;         /* Raw Steel */
+  --glass: rgba(10, 10, 10, 0.75);
+
+  /* Easing Library */
+  --easing-machined: cubic-bezier(0.16, 1, 0.3, 1);
+  --easing-torque: cubic-bezier(0.7, 0, 0.84, 0);
+  --easing-magnetic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --easing-impact: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Custom Cursor Coordinate Bindings */
+  --cursor-x: 0px;
+  --cursor-y: 0px;
+}
+
+/* Global Reset (0px border radius everywhere) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important; /* STRICT ENFORCEMENT */
+  outline: none;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Monospace statistics font style */
+.monospace {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+/* Subtle Brushed Metal Noise Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ==========================================================================
+   2. CUSTOM MAGNETIC CURSOR
+   ========================================================================== */
+#cyber-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%);
+  transition: width 0.3s var(--easing-magnetic), height 0.3s var(--easing-magnetic), background-color 0.3s var(--easing-magnetic);
+  mix-blend-mode: difference;
+}
+
+.cursor-crosshair {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-crosshair::before,
+.cursor-crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: var(--text-primary);
+}
+
+.cursor-crosshair::before {
+  width: 1px;
+  height: 60%;
+}
+
+.cursor-crosshair::after {
+  width: 60%;
+  height: 1px;
+}
+
+#cyber-cursor.expanded {
+  width: 40px;
+  height: 40px;
+  background-color: var(--text-primary);
+}
+
+#cyber-cursor.expanded .cursor-crosshair {
+  border-color: transparent;
+}
+#cyber-cursor.expanded .cursor-crosshair::before,
+#cyber-cursor.expanded .cursor-crosshair::after {
+  background-color: var(--bg-primary);
+}
+
+/* ==========================================================================
+   3. LOADING SEQUENCE OVERLAY
+   ========================================================================== */
+#loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s var(--easing-torque), transform 0.5s var(--easing-torque);
+}
+
+.loader-content {
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+}
+
+.svg-container {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.cyber-svg-outline {
+  width: 100%;
+  height: auto;
+}
+
+.draw-path {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: strokeDraw 2.5s ease-in-out forwards;
+}
+
+.draw-circle {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: strokeDraw 2.2s ease-in-out forwards;
+  animation-delay: 0.2s;
+}
+
+.draw-path-subtle {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: strokeDraw 1.8s ease-in-out forwards;
+  animation-delay: 0.5s;
+  opacity: 0.5;
+}
+
+.draw-line {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: strokeDraw 1.5s ease-in-out forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes strokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.loader-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cursor-blink {
+  animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+  50% { opacity: 0; }
+}
+
+#loader-overlay.flash {
+  animation: flashWhite 100ms ease-out forwards;
+}
+
+@keyframes flashWhite {
+  0% { background-color: #000000; }
+  50% { background-color: #FFFFFF; }
+  100% { background-color: #000000; }
+}
+
+/* ==========================================================================
+   4. NAVIGATION (Fixed, Top)
+   ========================================================================== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s var(--easing-machined), border-color 0.4s var(--easing-machined);
+}
+
+.nav-bar.scrolled {
+  background-color: var(--glass);
+  backdrop-filter: blur(20px) saturate(0%);
+  -webkit-backdrop-filter: blur(20px) saturate(0%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--easing-magnetic);
+}
+
+.nav-logo:hover {
+  transform: skewX(-8deg);
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link-item {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.15s ease;
+}
+
+.nav-link-item:hover {
+  animation: glitchText 150ms 1 ease-in-out;
+  color: var(--text-primary);
+}
+
+@keyframes glitchText {
+  0% { text-shadow: none; }
+  30% { text-shadow: 2px -1px 0 var(--accent), -2px 1px 0 #00ffff; }
+  70% { text-shadow: -1px 2px 0 var(--accent), 1px -2px 0 #00ffff; }
+  100% { text-shadow: none; }
+}
+
+.burger-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 20px;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1001;
+}
+
+.burger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  transition: transform 0.3s var(--easing-machined), opacity 0.3s var(--easing-machined);
+}
+
+#mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-100%);
+  transition: transform 0.6s var(--easing-machined);
+}
+
+#mobile-menu-overlay.open {
+  transform: translateY(0);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  text-align: center;
+}
+
+.mobile-link-item {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+  transform: rotateX(-90deg);
+  opacity: 0;
+  transition: transform 0.6s var(--easing-machined), opacity 0.6s var(--easing-machined);
+}
+
+#mobile-menu-overlay.open .mobile-link-item {
+  transform: rotateX(0deg);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. HERO SECTION - STACKED GRID LAYOUT (STRICTLY NO ABSOLUTE POSITION FOR LAYOUT)
+   ========================================================================== */
+.hero-section {
+  display: grid;
+  grid-template-areas: "hero-stack";
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* Background video container stacked in the same grid cell */
+.hero-video-wrapper {
+  grid-area: hero-stack;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none; /* Raw clear color */
+}
+
+.hero-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none; /* Raw clear color */
+}
+
+/* Overlays on the video layer - Disabled */
+.hero-overlay-base,
+.hero-overlay-vignette,
+.hero-scanlines {
+  display: none;
+}
+
+/* Content Area left-aligned using Flexbox over the background stack */
+.hero-content-container {
+  grid-area: hero-stack;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6rem 2rem 6rem 8%; /* Left padding of 8% */
+  width: 100%;
+}
+
+.hero-card {
+  background-color: transparent; /* No dark tints */
+  backdrop-filter: none; /* No backdrop blur sitting on top of video */
+  -webkit-backdrop-filter: none;
+  border: none; /* No border lines */
+  padding: 0;
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Left-aligned elements */
+  text-align: left;
+  gap: 2rem;
+  transform: translateY(0);
+}
+
+.hero-card > * {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+body.site-loaded .hero-card > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1.2s var(--easing-machined), transform 1.2s var(--easing-machined);
+}
+
+body.site-loaded .hero-headline {
+  transition-delay: 0.1s;
+}
+body.site-loaded .hero-subhead-container {
+  transition-delay: 0.3s;
+}
+body.site-loaded .hero-cta-group {
+  transition-delay: 0.5s;
+}
+
+.hero-headline {
+  color: var(--text-primary);
+  font-size: clamp(2.2rem, 6.5vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Kinetic typography reveal styling */
+.char-span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%) skewY(6deg);
+  transition: transform 1s var(--easing-machined), opacity 1s var(--easing-machined);
+}
+
+.char-span.revealed {
+  opacity: 1;
+  transform: translateY(0%) skewY(0deg);
+}
+
+.hero-subhead-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.hero-divider-line {
+  width: 1px;
+  height: 0;
+  background-color: var(--text-primary);
+  transition: height 1s var(--easing-machined);
+}
+
+.hero-subhead-container.revealed .hero-divider-line {
+  height: 30px;
+}
+
+.hero-subhead {
+  color: #8E8E8E; /* Medium gray */
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  letter-spacing: 0.15em; /* Tracked-out font */
+  text-transform: uppercase;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: flex-start; /* Left-aligned */
+  flex-wrap: wrap;
+}
+
+/* Primary white button styling */
+.cta-primary {
+  display: inline-block;
+  position: relative;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 18px 44px;
+  border: 1px solid var(--text-primary);
+  overflow: hidden;
+  text-align: center;
+  transition: background-color 0.3s var(--easing-magnetic), color 0.3s var(--easing-magnetic), border-color 0.3s var(--easing-magnetic), transform 0.1s var(--easing-impact);
+}
+
+.cta-primary:hover {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.cta-primary:active {
+  transform: scale(0.96);
+}
+
+.glare-sweep {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-15deg);
+  pointer-events: none;
+}
+
+.cta-primary:hover .glare-sweep,
+.exo-explore-btn:hover .glare-sweep,
+.initiate-order-btn:hover .glare-sweep {
+  animation: glareSweep 800ms var(--easing-machined) forwards;
+}
+
+@keyframes glareSweep {
+  to { left: 150%; }
+}
+
+/* Secondary outline button styling */
+.cta-secondary {
+  display: inline-block;
+  position: relative;
+  background-color: transparent;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 18px 44px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  text-align: center;
+  transition: border-color 0.3s var(--easing-magnetic), color 0.3s var(--easing-magnetic), background-color 0.3s var(--easing-magnetic);
+}
+
+.cta-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: rgba(232, 33, 39, 0.05);
+}
+
+.cta-progress-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 2s linear;
+}
+
+.cta-secondary:hover .cta-progress-line {
+  width: 100%;
+}
+
+/* Decorative Wireframe */
+.hero-wireframe-overlay {
+  display: none; /* Removed absolute overlays from structural layouts to prevent visual bugs */
+}
+
+/* ==========================================================================
+   6. STATISTICS BAR - FLOWING BLOCK (RELATIVE SIZING, WRAPPING ACCORDINGLY)
+   ========================================================================== */
+.stats-bar-section {
+  background-color: var(--bg-primary);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 3rem 2rem;
+  width: 100%;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.stat-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1 1 200px;
+}
+
+.stat-value {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.terminal-type::after {
+  content: '_';
+  color: var(--text-primary);
+  animation: cursorBlink 0.8s infinite;
+}
+
+.stat-cta-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 200px;
+}
+
+.stats-action-btn {
+  display: inline-block;
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 14px 36px;
+  text-decoration: none;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: background-color 0.3s var(--easing-magnetic), color 0.3s var(--easing-magnetic), clip-path 0.3s var(--easing-magnetic);
+}
+
+.stats-action-btn:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   7. EXOSKELETON SECTION - STATIC CSS GRID (NO PINNING, NO OVERLAPS)
+   ========================================================================== */
+.exoskeleton-section {
+  background-color: var(--bg-primary);
+  padding: 6rem 2rem;
+  width: 100%;
+}
+
+.exo-grid-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Left Image Column: Scaled cleanly without fixed heights */
+.exo-left-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.exo-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Right Content Column: Flexbox-stacked */
+.exo-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  justify-content: center;
+}
+
+.exo-headline {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.exo-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tech-card-static {
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tech-title {
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+
+.tech-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Hidden transition strips since scroll-locking is removed */
+.exo-transition-slices {
+  display: none;
+}
+
+/* ==========================================================================
+   8. UTILITY VAULT SECTION - DYNAMIC HEIGHT GRID
+   ========================================================================== */
+.utility-section {
+  background-color: var(--bg-primary);
+  padding: 6rem 2rem;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.utility-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.utility-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.vertical-title-wrapper {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.vertical-title {
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--surface);
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.utility-text-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.utility-body {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 440px;
+}
+
+.utility-right {
+  width: 100%;
+}
+
+/* Dynamic Aspect Ratio block instead of fixed height (no overflow gaps) */
+.aperture-mask-container {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  --aperture-offset: 10%;
+  clip-path: polygon(var(--aperture-offset) 0%, 100% 0%, 100% 100%, 0% 100%);
+  transition: clip-path 0.5s var(--easing-machined);
+}
+
+.aperture-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 0.8s var(--easing-machined);
+}
+
+.aperture-mask-container:hover .aperture-image {
+  transform: scale(1);
+}
+
+.utility-cards-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 5rem auto 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.utility-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2.5rem;
+  position: relative;
+  transition: transform 0.4s var(--easing-magnetic), border-color 0.4s var(--easing-magnetic);
+}
+
+.utility-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.card-status-indicator {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-secondary);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.utility-card:hover .status-dot {
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.status-label {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.utility-card:hover .status-label {
+  opacity: 1;
+}
+
+.card-num {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.4;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   9. PERFORMANCE SPECIFICATIONS - CSS GRID DATA READOUT
+   ========================================================================== */
+.specs-section {
+  background-color: var(--bg-secondary);
+  width: 100%;
+  padding: 6rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.specs-grid-layout {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+}
+
+.specs-left-sticky {
+  position: sticky;
+  top: 120px;
+  height: fit-content;
+}
+
+.specs-sticky-title {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.specs-right-scroll {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transform: translateX(-40px);
+  opacity: 0;
+  transition: transform 0.8s var(--easing-machined), opacity 0.8s var(--easing-machined);
+}
+
+.spec-row.animate {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.spec-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.spec-dots {
+  flex-grow: 1;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.15);
+  margin: 0 15px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 1.2s var(--easing-machined);
+}
+
+.spec-row.animate .spec-dots {
+  transform: scaleX(1);
+}
+
+.spec-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  text-align: right;
+  transition: color 0.1s ease;
+}
+
+.spec-row:hover .spec-value {
+  animation: specWarningFlash 150ms 1 ease-in-out;
+  color: var(--accent);
+}
+
+@keyframes specWarningFlash {
+  0% { color: var(--text-primary); }
+  50% { color: var(--accent); }
+  75% { color: var(--text-primary); }
+  100% { color: var(--accent); }
+}
+
+/* ==========================================================================
+   10. CONFIGURATOR TEASER - FLOW AND STACKS
+   ========================================================================== */
+.configurator-section {
+  position: relative;
+  background-color: var(--bg-primary);
+  width: 100%;
+  padding: 6rem 2rem;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.floor-grid-container {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 100%;
+  height: 75%;
+  pointer-events: none;
+  perspective: 1000px;
+  z-index: 1;
+}
+
+.floor-grid {
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: rotateX(70deg) translate(-25%, -25%);
+  animation: gridRotate 60s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes gridRotate {
+  from { transform: rotateX(70deg) translate(-25%, -25%) translateY(0); }
+  to { transform: rotateX(70deg) translate(-25%, -25%) translateY(50px); }
+}
+
+.config-content {
+  position: relative;
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  z-index: 2;
+  text-align: center;
+}
+
+.config-title {
+  font-size: clamp(1.6rem, 3.5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.config-truck-stage {
+  min-height: 350px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.config-truck-model-3d {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.config-truck-img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8));
+  user-select: none;
+}
+
+.config-truck-shadow {
+  position: absolute;
+  bottom: 0;
+  width: 70%;
+  height: 20px;
+  background-color: rgba(0,0,0,0.85);
+  filter: blur(15px);
+  transform: rotateX(90deg);
+  z-index: -1;
+}
+
+.neon-glow-accent {
+  position: absolute;
+  bottom: -2%;
+  width: 50%;
+  height: 8px;
+  background-color: var(--accent);
+  opacity: 0.15;
+  filter: blur(25px);
+  transform: rotateX(90deg);
+  z-index: -2;
+  transition: background-color 0.3s ease;
+}
+
+/* Configurator specs summary wraps cleanly to prevent overlap */
+.config-specs-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 800px;
+  margin: 3rem auto;
+}
+
+.config-spec-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 180px;
+}
+
+.config-spec-val {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.config-spec-lbl {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.config-toggles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.config-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 16px 36px;
+  cursor: pointer;
+  flex: 1 1 120px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.config-toggle-btn:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.config-toggle-btn.active {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.configurator-section.glitch-flash::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+  opacity: 0.2;
+  z-index: 100;
+  pointer-events: none;
+  animation: glitchFlashAnim 50ms 1 ease-out forwards;
+}
+
+@keyframes glitchFlashAnim {
+  to { opacity: 0; }
+}
+
+.config-action-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.initiate-order-btn {
+  background-color: var(--accent);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 18px 54px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s var(--easing-magnetic), border-color 0.3s var(--easing-magnetic), transform 0.1s var(--easing-impact);
+}
+
+.initiate-order-btn:hover {
+  background-color: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.initiate-order-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   11. FOOTER - FLEX FLOW
+   ========================================================================== */
+.main-footer {
+  position: relative;
+  background-color: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6rem 2rem 4rem 2rem;
+  overflow: hidden;
+}
+
+.footer-bg-text-container {
+  width: 100%;
+  position: absolute;
+  bottom: -4%;
+  left: 0;
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-huge-text {
+  font-size: 20vw;
+  font-weight: 900;
+  color: var(--surface);
+  letter-spacing: -0.05em;
+  display: block;
+  text-align: center;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 5;
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+}
+
+.back-to-top-btn {
+  background: transparent;
+  border: 1px solid var(--text-primary);
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s var(--easing-magnetic);
+}
+
+.triangle-icon {
+  width: 12px;
+  height: 10px;
+  background-color: var(--text-primary);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transition: background-color 0.3s var(--easing-magnetic), transform 0.3s var(--easing-machined);
+}
+
+.back-to-top-btn:hover {
+  background-color: var(--text-primary);
+}
+
+.back-to-top-btn:hover .triangle-icon {
+  background-color: var(--bg-primary);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS (CSS GRID & FLEXBOX RE-ALIGNMENT)
+   ========================================================================== */
+
+/* Tablet Viewports (<= 1024px) */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .burger-menu-btn {
+    display: flex;
+  }
+
+  .exo-grid-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .utility-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .vertical-title-wrapper {
+    writing-mode: horizontal-tb;
+    transform: rotate(0deg);
+  }
+
+  .utility-left {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .utility-cards-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .specs-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .specs-left-sticky {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* Mobile Viewports (<= 768px) */
+@media (max-width: 768px) {
+  .hero-card {
+    padding: 2.5rem 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 5.5vw, 4rem);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .cta-primary, .cta-secondary {
+    width: 100%;
+    padding: 16px 20px;
+  }
+
+  .stats-bar-section {
+    padding: 2.5rem 1rem;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .stat-column {
+    flex: 1 1 100%;
+  }
+
+  .stat-cta-col {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .stats-action-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .exoskeleton-section {
+    padding: 4rem 1rem;
+  }
+
+  .utility-section {
+    padding: 4rem 1rem;
+  }
+
+  .specs-section {
+    padding: 4rem 1rem;
+  }
+
+  .configurator-section {
+    padding: 4rem 1rem;
+  }
+
+  .config-toggles {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .config-toggle-btn {
+    width: 100%;
+    border-right: none !important;
+  }
+
+  .config-toggle-btn:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .initiate-order-btn {
+    width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 3rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   13. ACCESSIBILITY (prefers-reduced-motion check)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #cyber-cursor {
+    display: none;
+  }
+
+  body {
+    cursor: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  #loader-overlay {
+    transition: opacity 0.3s ease;
+  }
+
+  .floor-grid {
+    animation: none !important;
+  }
+
+  .char-span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .spec-row {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .spec-dots {
+    transform: scaleX(1) !important;
+  }
+
+  .glare-sweep {
+    display: none !important;
+  }
+
+  .config-truck-model-3d {
+    transform: none !important;
+  }
+}

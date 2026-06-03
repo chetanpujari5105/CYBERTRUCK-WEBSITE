@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build the future. Experience the Tesla Cybertruck with bulletproof exoskeleton, massive towing capacity, and uncompromising performance. Conclude your configuration today.">
+  <title>CYBERTRUCK | TESLA</title>
+
+  <!-- Typography: Inter for headlines/body, JetBrains Mono for specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- Custom Magnetic Cursor -->
+  <div id="cyber-cursor">
+    <div class="cursor-crosshair"></div>
+  </div>
+
+  <!-- 1. LOADING SEQUENCE -->
+  <div id="loader-overlay">
+    <div class="loader-content">
+      <div class="svg-container">
+        <!-- Cybertruck geometric outline SVG -->
+        <svg viewBox="0 0 600 240" class="cyber-svg-outline">
+          <!-- Cybertruck outline profile -->
+          <path class="draw-path" d="M 50 160 
+                   L 100 152 
+                   L 260 70 
+                   L 460 135 
+                   L 550 152 
+                   L 540 178 
+                   L 480 178 
+                   A 45 45 0 0 0 390 178 
+                   L 210 178 
+                   A 45 45 0 0 0 120 178 
+                   L 50 178 Z" 
+                fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+          <!-- Wheel outlines -->
+          <circle class="draw-circle" cx="165" cy="178" r="35" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+          <circle class="draw-circle" cx="435" cy="178" r="35" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+          <!-- Inner wheel spokes (engineered details) -->
+          <path class="draw-path-subtle" d="M 165 143 L 165 213 M 130 178 L 200 178" fill="none" stroke="#FFFFFF" stroke-width="1" />
+          <path class="draw-path-subtle" d="M 435 143 L 435 213 M 400 178 L 470 178" fill="none" stroke="#FFFFFF" stroke-width="1" />
+          <!-- Laser waistline detail -->
+          <line class="draw-line" x1="100" y1="152" x2="550" y2="152" stroke="#FFFFFF" stroke-width="1" opacity="0.4" />
+        </svg>
+      </div>
+      <div class="loader-status">
+        <span class="terminal-text" data-text="INITIALIZING NEURAL NETWORK"></span><span class="cursor-blink">_</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. NAVIGATION (Fixed, Top) -->
+  <header class="nav-bar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-btn">CYBERTRUCK</a>
+      <nav class="nav-links">
+        <a href="#specifications" class="nav-link-item">SPECIFICATIONS</a>
+        <a href="#utility" class="nav-link-item">UTILITY</a>
+        <a href="#durability" class="nav-link-item">DURABILITY</a>
+        <a href="#order" class="nav-link-item">ORDER</a>
+      </nav>
+      <button class="burger-menu-btn" aria-label="Toggle Menu">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu takeover overlay -->
+  <div id="mobile-menu-overlay">
+    <nav class="mobile-nav-links">
+      <a href="#specifications" class="mobile-link-item">SPECIFICATIONS</a>
+      <a href="#utility" class="mobile-link-item">UTILITY</a>
+      <a href="#durability" class="mobile-link-item">DURABILITY</a>
+      <a href="#order" class="mobile-link-item">ORDER</a>
+    </nav>
+  </div>
+
+  <!-- 3. HERO SECTION (Full Viewport) -->
+  <section class="hero-section" id="hero-sec">
+    <!-- Grid Stacking: Background video wrapper -->
+    <div class="hero-video-wrapper">
+      <video class="hero-video hero-video-element" autoplay muted playsinline poster="cybertruck_side.png">
+        <source src="tesla cber truck.mp4" type="video/mp4">
+        <!-- Fallback to static image if video fails -->
+        <img src="cybertruck_side.png" alt="Cybertruck" class="hero-fallback-img">
+      </video>
+    </div>
+
+    <!-- Grid Stacking: Content Layer with Flexbox Left Alignment -->
+    <div class="hero-content-container">
+      <div class="hero-card">
+        <h1 class="hero-headline reveal-text">ELEGANCE MEETS RAW FORCE.</h1>
+        <div class="hero-subhead-container">
+          <p class="hero-subhead">A peaceful journey through uncharted terrain.</p>
+        </div>
+        <div class="hero-cta-group">
+          <a href="#order" class="cta-primary btn-magnetic">
+            <span class="cta-text">EXPLORE THE JOURNEY</span>
+            <span class="glare-sweep"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STATISTICS BAR (Flowing Block directly following Hero) -->
+  <section class="stats-bar-section">
+    <div class="stats-grid">
+      <div class="stat-column">
+        <div class="stat-value monospace" data-target="340">0</div>
+        <div class="stat-label">MILES RANGE</div>
+      </div>
+      <div class="stat-column">
+        <div class="stat-value monospace" data-target="11000">0</div>
+        <div class="stat-label">LBS TOWING</div>
+      </div>
+      <div class="stat-column">
+        <div class="stat-value monospace" data-target="2.6" data-decimals="1">0.0</div>
+        <div class="stat-label">SEC 0-60</div>
+      </div>
+      <div class="stat-column">
+        <div class="stat-value terminal-type" data-text="EXOSKELETON"></div>
+        <div class="stat-label">STAINLESS STEEL</div>
+      </div>
+      <div class="stat-cta-col">
+        <a href="#order" class="stats-action-btn btn-magnetic">
+          <span>TEST DRIVE</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EXOSKELETON SECTION (2-Column CSS Grid) -->
+  <section class="exoskeleton-section" id="durability">
+    <div class="exo-grid-container">
+      
+      <!-- Left Column: Display Profile Image -->
+      <div class="exo-left-col">
+        <img src="cybertruck_side.png" alt="Cybertruck Side Profile" class="exo-image">
+      </div>
+
+      <!-- Right Column: Text & Specs Stacked via Flexbox -->
+      <div class="exo-right-col">
+        <h2 class="exo-headline reveal-text">IMPENETRABLE EXOSKELETON</h2>
+        
+        <div class="exo-cards-stack">
+          <div class="tech-card-static">
+            <span class="tech-title monospace">01 / WINDSHIELD</span>
+            <p class="tech-desc">Armor glass absorbs and redirects impact force, enhancing durability and safety.</p>
+          </div>
+          <div class="tech-card-static">
+            <span class="tech-title monospace">02 / STAINLESS EXOSKELETON</span>
+            <p class="tech-desc">Ultra-Hard 30X Cold-Rolled stainless-steel structural skin helps eliminate dents, damage and long-term corrosion.</p>
+          </div>
+          <div class="tech-card-static">
+            <span class="tech-title monospace">03 / ALL-TERRAIN RIDE</span>
+            <p class="tech-desc">35-inch tires combined with adaptive air suspension provides 17.4 inches of ground clearance.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. UTILITY BED SECTION -->
+  <section class="utility-section" id="utility">
+    <div class="utility-container">
+      
+      <!-- Split Layout Left: Vertical Title & Copy -->
+      <div class="utility-left">
+        <div class="vertical-title-wrapper">
+          <h2 class="vertical-title">THE VAULT</h2>
+        </div>
+        <div class="utility-text-block">
+          <p class="utility-body">
+            6×4 foot enclosed bed. 2,500 lbs payload. Bi-fold tonneau cover. Your gear is protected from weather and theft.
+          </p>
+        </div>
+      </div>
+
+      <!-- Split Layout Right: Aperture Masked Image -->
+      <div class="utility-right">
+        <div class="aperture-mask-container">
+          <img src="cybertruck_vault.png" alt="Cybertruck Vault Cargo Space" class="aperture-image">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sub-Cards Grid -->
+    <div class="utility-cards-container">
+      <div class="utility-card">
+        <div class="card-status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-label monospace">ACTIVE</span>
+        </div>
+        <div class="card-num monospace">01</div>
+        <h3 class="card-title">SECURE VAULT</h3>
+        <p class="card-desc">Lockable 121 cubic feet of exterior cargo space, shielded under the motorized tonneau cover.</p>
+      </div>
+
+      <div class="utility-card">
+        <div class="card-status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-label monospace">ACTIVE</span>
+        </div>
+        <div class="card-num monospace">02</div>
+        <h3 class="card-title">POWER OUTLETS</h3>
+        <p class="card-desc">120V and 240V bed and cabin outlets provide up to 11.5 kW of power directly to your tools or gear.</p>
+      </div>
+
+      <div class="utility-card">
+        <div class="card-status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-label monospace">ACTIVE</span>
+        </div>
+        <div class="card-num monospace">03</div>
+        <h3 class="card-title">LIGHTBAR INTEGRATION</h3>
+        <p class="card-desc">Illuminate your campsite or workspace with high-output LED bed lights and structural spotlights.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PERFORMANCE SPECIFICATIONS (Data Grid) -->
+  <section class="specs-section" id="specifications">
+    <div class="specs-grid-layout">
+      
+      <!-- Sticky Left Column -->
+      <div class="specs-left-sticky">
+        <h2 class="specs-sticky-title">PERFORMANCE DATA</h2>
+      </div>
+
+      <!-- Scrollable Right Column -->
+      <div class="specs-right-scroll">
+        
+        <div class="spec-row">
+          <span class="spec-name">DRIVETRAIN</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">TRI MOTOR AWD</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">GROUND CLEARANCE</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">17.4" (EXTRACT MODE)</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">APPROACH ANGLE</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">35°</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">DEPARTURE ANGLE</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">28°</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">SEATING CAPACITY</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">5 ADULTS</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">WHEELS</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">35" ALL-TERRAIN</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">BODY STRUCTURE</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">MONOCOQUE EXOSKELETON</span>
+        </div>
+
+        <div class="spec-row">
+          <span class="spec-name">STEERING CONTROL</span>
+          <span class="spec-dots"></span>
+          <span class="spec-value monospace">STEER-BY-WIRE</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONFIGURATOR TEASER (Interactive) -->
+  <section class="configurator-section" id="order">
+    <!-- Slowly rotating grid floor background -->
+    <div class="floor-grid-container">
+      <div class="floor-grid"></div>
+    </div>
+
+    <div class="config-content">
+      <h2 class="config-title">CHOOSE YOUR CONFIGURATION</h2>
+      
+      <!-- Interactive 3D Perspective Truck Container -->
+      <div class="config-truck-stage">
+        <div class="config-truck-model-3d">
+          <img src="cybertruck_wireframe.png" alt="Cybertruck Blueprint Profile" class="config-truck-img layer-base">
+          <div class="config-truck-shadow"></div>
+          <!-- Red neon indicator elements under the truck -->
+          <div class="neon-glow-accent"></div>
+        </div>
+      </div>
+
+      <!-- Specs readout for selected configuration -->
+      <div class="config-specs-display">
+        <div class="config-spec-box">
+          <span class="config-spec-val monospace" id="conf-range" data-val="340">340+</span>
+          <span class="config-spec-lbl">MILES RANGE</span>
+        </div>
+        <div class="config-spec-box">
+          <span class="config-spec-val monospace" id="conf-towing" data-val="11000">11,000+</span>
+          <span class="config-spec-lbl">LBS TOWING</span>
+        </div>
+        <div class="config-spec-box">
+          <span class="config-spec-val monospace" id="conf-acceleration" data-val="2.6">2.6</span>
+          <span class="config-spec-lbl">SEC 0-60 MPH</span>
+        </div>
+      </div>
+
+      <!-- Mode selection toggles -->
+      <div class="config-toggles">
+        <button class="config-toggle-btn active" data-config="cyberbeast">
+          <span class="btn-inner">CYBERBEAST</span>
+        </button>
+        <button class="config-toggle-btn" data-config="awd">
+          <span class="btn-inner">AWD</span>
+        </button>
+        <button class="config-toggle-btn" data-config="rwd">
+          <span class="btn-inner">RWD</span>
+        </button>
+      </div>
+
+      <div class="config-action-container">
+        <button class="initiate-order-btn btn-magnetic" id="order-submit-btn">
+          <span>INITIATE ORDER</span>
+          <span class="glare-sweep"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bg-text-container">
+      <span class="footer-huge-text">CYBERTRUCK</span>
+    </div>
+    
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#" class="footer-link">TESLA © 2026</a>
+        <a href="#specifications" class="footer-link">PRIVACY</a>
+        <a href="#utility" class="footer-link">LEGAL</a>
+        <a href="#durability" class="footer-link">CAREERS</a>
+        <a href="#order" class="footer-link">CONTACT</a>
+      </div>
+      
+      <!-- Back to top triangle button -->
+      <button class="back-to-top-btn" id="back-to-top" aria-label="Scroll to top">
+        <span class="triangle-icon"></span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Main Interaction Script -->
+  <script src="index.js"></script>
+</body>
+</html>
